@@ -1,0 +1,24 @@
+/* Round 2: pinned 3D scene with text chapters laid over it */
+.pin{position:relative}
+.sticky{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.sticky canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.topnav{position:absolute;top:0;left:0;right:0;z-index:6}
+.chap{position:absolute;z-index:5;left:max(24px,calc(50% - 536px));top:50%;transform:translateY(-50%);width:min(470px,41vw);opacity:0;pointer-events:none;transition:opacity .3s}
+.chap.on{opacity:1;pointer-events:auto}
+.chap h1{font-size:clamp(36px,4.5vw,60px)}
+.chap h2{font-size:clamp(28px,3.4vw,42px)}
+.chap .lead{margin:18px 0 26px}
+.chap .fine{font-size:14px;color:var(--mid);margin-top:14px}
+.hint{position:absolute;z-index:5;left:50%;bottom:18px;transform:translateX(-50%);font-size:13px;color:var(--mid);transition:opacity .3s}
+.tag{position:absolute;left:0;top:0;z-index:4;font:500 13px var(--sans);white-space:nowrap;pointer-events:none;will-change:transform}
+.fallback{display:none}
+.no-gl .sticky canvas{display:none}
+@media (min-width:861px){.nw{white-space:nowrap}}
+@media (max-width:860px){
+  .chap{left:20px;right:20px;width:auto;top:auto;bottom:58px;transform:none;text-align:center}
+  .chap .lead{font-size:16px;margin:12px auto 18px}
+  .chap .fine{display:none}
+  .chap .btn{height:48px}
+  .hint{display:none}
+  .sticky::after{content:"";position:absolute;left:0;right:0;bottom:0;height:52%;background:linear-gradient(180deg,transparent,var(--scrim) 34%);z-index:3;pointer-events:none}
+}

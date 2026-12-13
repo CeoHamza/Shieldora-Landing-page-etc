@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Concept F: how the alert reaches you. Shieldora</title>
+<link rel="icon" href="img/favicon.svg"><link rel="stylesheet" href="base.css"><link rel="stylesheet" href="v2.css">
+<style>
+:root{--scrim:#132119}
+body{background:#132119}
+.pin{height:540vh;background:radial-gradient(120% 90% at 50% 60%,#1d3428 0%,#16261F 55%,#111d17 100%);color:#fff}
+.pin .brand{color:#fff}
+.chap{left:0;right:0;width:auto;top:96px;transform:none;text-align:center;padding:0 20px}
+.chap .lead{color:#b9c8bf;margin:16px auto 22px;max-width:38em}
+.chap .fine{color:#9fb2a7;margin-top:0}
+.chap h1{font-size:clamp(36px,4.4vw,58px)}
+.hint{color:#9fb2a7}
+.tag{color:#cfe0d5}
+.after{padding:110px 0 130px;text-align:center;background:#fff}
+.after .lead{margin:16px auto 0}
+@media (max-width:860px){.chap{top:auto;bottom:58px}.chap .lead{margin:12px auto 16px}}
+</style></head><body>
+<section class="pin" id="pin"><div class="sticky">
+  <div class="topnav"><div class="wrap"><nav class="nav"><a class="brand" href="#"><img src="img/logo-mark.svg" alt="">Shieldora</a><a class="btn light" href="#">Join the waitlist</a></nav></div></div>
+  <canvas id="gl" aria-label="Your child's iPhone on the left, Shieldora's filter in the middle and your phone on the right, with a line joining them"></canvas>
+  <div class="tag" id="t1">Layla’s iPhone</div><div class="tag" id="t2">Shieldora’s filter, Sydney</div><div class="tag" id="t3">Your phone</div>
+  <div class="chap on">
+    <h1>You get told.<br>That’s the whole point.</h1>
+    <p class="lead">Tells you when an adult site is blocked on your child’s iPhone, and when the filter stops running. It blocks adult sites too.</p>
+    <a class="btn light" href="#">Join the waitlist</a>
+  </div>
+  <div class="chap">
+    <h2>Two layers of blocking</h2>
+    <p class="lead">Your child’s iPhone sends its website lookups through Shieldora’s filter in Sydney, which blocks adult and harmful sites. The adult filter built into iOS stays on as a backup.</p>
+    <p class="fine">We don’t keep a list of the sites your child visits.</p>
+  </div>
+  <div class="chap">
+    <h2>A notification lands on your phone.</h2>
+    <p class="lead">When a site is blocked you get a notification with the child, the device and the time. You don’t have to go and check.</p>
+    <p class="fine">Notifications and emails never name the site.</p>
+  </div>
+  <div class="chap">
+    <h2>If protection is switched off</h2>
+    <p class="lead">Shieldora tries to tell you, usually within 20 minutes. If that alert can’t get through, the phone goes quiet, and 24 hours of silence always reaches you.</p>
+  </div>
+  <div class="chap">
+    <h2>Be one of the first families on Shieldora</h2>
+    <p class="lead">Join the waitlist and we’ll email you when Shieldora is ready for your family’s devices.</p>
+    <a class="btn light" href="#">Join the waitlist</a>
+  </div>
+  <div class="hint" id="hint">Scroll to follow an alert</div>
+</div></section>
+
+<section class="after"><div class="wrap">
+  <h2>Nine controls, set once</h2>
+  <p class="lead">The rest of the page carries on as normal from here: controls, the app screens, the founder note and the FAQ.</p>
+</div></section>
+<div class="label">Concept F: alert path &nbsp;<a href="index.html">All concepts</a></div>
+
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+<script type="module">
+import {THREE,setup,pinProgress,clamp,seg,lerp,reduce,loadTex,loadImg,fonts,makePhone,makeShield,noteCard,makeShadow,place,chapters,PH} from './lib.js';
+const st=setup(document.getElementById('gl'));
+if(st){
+const pin=document.getElementById('pin'),chaps=[...document.querySelectorAll('.chap')],hint=document.getElementById('hint');
+const tags=['t1','t2','t3'].map(i=>document.getElementById(i));
+const [home,kid,icon]=await Promise.all([loadTex('img/parent-home.jpg',st),loadTex('img/child-set-up.jpg',st),loadImg('img/favicon.svg'),fonts()]);
+const {scene,camera}=st,X=11.5,S=.72;
+const kidP=makePhone(kid),parP=makePhone(home),shield=makeShield();
+kidP.scale.setScalar(S);parP.scale.setScalar(S);shield.scale.setScalar(.27);
+scene.add(kidP,parP,shield);
+// the path: child's phone up and over to the filter, then on to the parent's phone
+const top=PH/2*S,V=(x,y,z=0)=>new THREE.Vector3(x,y,z);
+const c1=new THREE.QuadraticBezierCurve3(V(-X,top+.2),V(-X*.5,top+3.6),V(-1.2,3.4));
+const c2=new THREE.QuadraticBezierCurve3(V(1.2,3.4),V(X*.5,top+3.6),V(X,top+.2));
+const GREEN=new THREE.Color(0x3fa86a),AMBER=new THREE.Color(0xdcb978);
+const lineM=()=>new THREE.MeshBasicMaterial({color:GREEN.clone(),transparent:true,opacity:.5,toneMapped:false});
+const l1=new THREE.Mesh(new THREE.TubeGeometry(c1,80,.05,8),lineM()),l2=new THREE.Mesh(new THREE.TubeGeometry(c2,80,.05,8),lineM());scene.add(l1,l2);
+const dotM=new THREE.MeshBasicMaterial({color:GREEN.clone(),toneMapped:false});
+const dot=new THREE.Mesh(new THREE.SphereGeometry(.3,24,16),dotM);scene.add(dot);
+const trail=[...Array(6)].map((_,i)=>{const m=new THREE.Mesh(new THREE.SphereGeometry(.22-i*.025,12,8),new THREE.MeshBasicMaterial({color:GREEN.clone(),transparent:true,opacity:.5-i*.07,toneMapped:false}));scene.add(m);return m});
+const cardA=noteCard(icon,'Update about Layla’s iPhone','now','A site was blocked on Layla’s iPhone');
+const cardB=noteCard(icon,'Update about Layla’s iPhone','now','Protection was turned off on Layla’s iPhone');
+scene.add(cardA,cardB);
+const along=u=>u<.5?c1.getPoint(clamp(u*2)):c2.getPoint(clamp(u*2-1));
+const t0=performance.now();let camX=0,camZ=56;
+function frame(){
+  st.tick();
+  const p=pinProgress(pin),s=p*4,n=st.narrow,t=reduce?0:(performance.now()-t0)/1000;
+  chapters(chaps,Math.round(s));hint.style.opacity=s<.15?1:0;
+  // where the travelling dot is: u 0 = child's phone, .5 = filter, 1 = parent's phone
+  const blockU=seg(s,.35,1)*.5+seg(s,1.15,1.75)*.5,off=seg(s,2.3,2.7),offU=seg(s,2.7,3.25),idle=s<.3;
+  let u=idle?(t*.22)%1:(s<2.5?blockU:offU);
+  const col=off>.5?AMBER:GREEN;dotM.color.copy(col);
+  dot.visible=idle||(s<2.3?(s>.35&&blockU<.999):(offU>.001&&offU<.999));
+  dot.position.copy(along(u));
+  trail.forEach((m,i)=>{m.visible=dot.visible;m.material.color.copy(col);m.position.copy(along(Math.max(0,u-(i+1)*.012)))});
+  l1.material.color.lerpColors(GREEN,AMBER,off);l1.material.opacity=lerp(.5,.28,off);
+  l2.material.color.lerpColors(GREEN,AMBER,off*seg(s,2.9,3.2));
+  // phones turn in toward the filter and float a little
+  kidP.position.set(-X,Math.sin(t*.8)*.15,0);kidP.rotation.set(st.py*.1,.42+st.px*.2,0);
+  parP.position.set(X,Math.sin(t*.8+2)*.15,0);parP.rotation.set(st.py*.1,-.42+st.px*.2,0);
+  shield.position.set(0,1.2+Math.sin(t*.7+1)*.2,0);shield.rotation.y=Math.sin(t*.5)*.35+st.px*.5+seg(s,.8,1.2)*Math.PI*2;
+  // alerts pop up over the parent's phone
+  const aIn=seg(s,1.7,1.95),aOut=seg(s,2.3,2.6),bIn=seg(s,3.2,3.45);
+  [[cardA,aIn*(1-aOut)],[cardB,bIn]].forEach(([c,v])=>{c.visible=v>.002;c.material.opacity=v;c.userData.shadow.material.opacity=v*.8;
+    c.position.set(X-(n?0:1.2),2.6+(1-v)*1.6,2.2);c.scale.setScalar((n?.78:.92)*lerp(.85,1,v));c.rotation.y=n?0:-.2});
+  // camera: wide on desktop with a small pan; on a phone it follows the dot along the line
+  let tx,tz,ty;
+  if(n){ty=-5.2;tz=50;
+    tx=s<.3?lerp(X,-X,seg(s,.05,.3)):s<2.5?lerp(-X,X,blockU):s<2.75?lerp(X,-X,seg(s,2.5,2.72)):lerp(-X,X,offU)}
+  else{ty=6.2;tx=lerp(0,-2.5,seg(s,.2,.8))+lerp(0,5,seg(s,1.1,1.8))-lerp(0,2.5,seg(s,2.2,2.7))-lerp(0,0,1);tx=lerp(tx,0,seg(s,3.4,4));tz=lerp(54,50,seg(s,.2,1))+lerp(0,4,seg(s,3.4,4))}
+  camX=lerp(camX,tx,.12);camZ=lerp(camZ,tz,.12);
+  camera.position.set(camX,ty,camZ);camera.lookAt(camX,ty,0);
+  place(tags[0],st,-X,-top-.9,0);place(tags[1],st,0,-2.6,0);place(tags[2],st,X,-top-.9,0);
+  st.renderer.render(scene,camera);requestAnimationFrame(frame)}
+frame();
+}
+</script>
+</body></html>

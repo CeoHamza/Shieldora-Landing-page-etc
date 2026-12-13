@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Concept E: nine controls in orbit. Shieldora</title>
+<link rel="icon" href="img/favicon.svg"><link rel="stylesheet" href="base.css"><link rel="stylesheet" href="v2.css">
+<style>
+.pin{height:760vh;background:linear-gradient(180deg,#DDEBE1 0%,#EEF5F0 40%,#F4F8F5 100%)}
+.top{position:absolute;z-index:5;left:0;right:0;top:92px;padding:0 20px;text-align:center;opacity:0;pointer-events:none;transition:opacity .3s}
+.top.on{opacity:1;pointer-events:auto}
+.top h1{font-size:clamp(36px,4.6vw,60px)}
+.top h2{font-size:clamp(28px,3.4vw,42px)}
+.top .lead{margin:16px auto 22px;max-width:36em}
+.top .sub{color:var(--mid);font-size:15px;margin-top:8px}
+.desc{margin:20px auto 0;max-width:30em;min-height:4.7em}
+.desc b{display:block;font:600 19px var(--sans);margin-bottom:4px}
+.desc span{color:var(--mid);font-size:16px}
+.count{display:flex;gap:6px;justify-content:center;margin-top:14px}
+.count i{width:7px;height:7px;border-radius:50%;background:rgba(22,38,31,.18);transition:background .2s}
+.count i.on{background:var(--accent)}
+.after{padding:110px 0 130px;text-align:center;background:#16261F;color:#fff}
+.after .lead{margin:16px auto 28px;color:#b9c8bf}
+@media (max-width:860px){.top{top:78px}.top .lead{font-size:16px;margin:12px auto 16px}.top .sub{display:none}.desc{margin-top:12px}.desc span{font-size:15px}}
+</style></head><body>
+<section class="pin" id="pin"><div class="sticky">
+  <div class="topnav"><div class="wrap"><nav class="nav"><a class="brand" href="#"><img src="img/logo-mark.svg" alt="">Shieldora</a><a class="btn light" href="#">Join the waitlist</a></nav></div></div>
+  <canvas id="gl" aria-label="Your child's iPhone with the nine Shieldora controls circling it"></canvas>
+  <div class="top on" id="hero">
+    <h1>You get told.<br>That’s the whole point.</h1>
+    <p class="lead">Tells you when an adult site is blocked on your child’s iPhone, and when the filter stops running. It blocks adult sites too.</p>
+    <a class="btn" href="#">Join the waitlist</a>
+  </div>
+  <div class="top" id="ctl">
+    <h2>Nine controls, set once</h2>
+    <p class="sub">You set them once from your own phone, and nothing on your child’s phone turns them off.</p>
+    <div class="desc"><b id="dt"></b><span id="dd"></span></div>
+    <div class="count" id="count"></div>
+  </div>
+  <div class="hint" id="hint">Scroll to go through the nine controls</div>
+</div></section>
+
+<section class="after"><div class="wrap">
+  <h2>Be one of the first families on Shieldora</h2>
+  <p class="lead">Join the waitlist and we’ll email you when Shieldora is ready for your family’s devices.</p>
+  <a class="btn light" href="#">Join the waitlist</a>
+</div></section>
+<div class="label">Concept E: controls in orbit &nbsp;<a href="index.html">All concepts</a></div>
+
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+<script type="module">
+import {THREE,setup,pinProgress,clamp,ease,seg,lerp,reduce,loadTex,fonts,makePhone,makeCard,makeShadow} from './lib.js';
+// Wording copied from the live page
+const CONTROLS=[
+ ['SafeSearch','Safe results on Google, Bing and DuckDuckGo.'],
+ ['Block piracy streaming sites','Blocks known piracy streaming sites. New ones appear all the time, so it won’t catch every one.'],
+ ['Social apps and schedules','Block apps like Instagram, TikTok and Snapchat all the time, or only at set times such as bedtime.'],
+ ['Browsers','Safari is filtered. Other browsers are blocked unless you allow one.'],
+ ['Installing apps','Stops new apps being installed, including a second browser to get around the filter.'],
+ ['Account changes','Stops the Apple Account being signed out of or changed, and stops leaving Family Sharing.'],
+ ['Passcode changes','Stops the phone’s passcode being changed or removed.'],
+ ['Automatic date and time','Keeps the clock set automatically where iOS allows it, so a schedule can’t be stepped around by changing the time.'],
+ ['Explicit music, podcasts and news','Blocks material marked explicit in Apple Music, Podcasts and News.']];
+const st=setup(document.getElementById('gl'));
+if(st){
+const pin=document.getElementById('pin'),hero=document.getElementById('hero'),ctl=document.getElementById('ctl'),hint=document.getElementById('hint');
+const dt=document.getElementById('dt'),dd=document.getElementById('dd'),count=document.getElementById('count');
+count.innerHTML=CONTROLS.map(()=>'<i></i>').join('');const dots=[...count.children];
+const [kid]=await Promise.all([loadTex('img/child-set-up.jpg',st),fonts()]);
+const {scene,camera}=st;
+const phone=makePhone(kid);scene.add(phone);
+const face=(title,bg,ink)=>makeCard(5.6,2.1,.5,(x,w,h)=>{x.fillStyle=bg;x.fillRect(0,0,w,h);x.fillStyle=ink;x.font='600 38px Inter, sans-serif';x.textAlign='center';x.textBaseline='middle';
+  const words=title.split(' ');let lines=[''];for(const wd of words){const t=(lines.at(-1)+' '+wd).trim();if(x.measureText(t).width>w-90&&lines.at(-1))lines.push(wd);else lines[lines.length-1]=t}
+  lines.forEach((l,i)=>x.fillText(l,w/2,h/2+(i-(lines.length-1)/2)*46))}).material;
+const cards=CONTROLS.map(([title])=>{
+  const m=makeCard(5.6,2.1,.5,()=>{});m.userData.off=face(title,'#ffffff','#16261F');m.userData.on=face(title,'#16261F','#ffffff');m.material=m.userData.off;
+  const sh=makeShadow(7.4,4,.3);sh.rotation.x=0;sh.position.set(0,-.4,-.05);m.add(sh);m.userData.sh=sh;scene.add(m);return m});
+const N=CONTROLS.length,STEP=Math.PI*2/N,t0=performance.now();let shown=-1;
+function frame(){
+  st.tick();
+  const p=pinProgress(pin),n=st.narrow,t=reduce?0:(performance.now()-t0)/1000;
+  const inHero=p<.07,k=clamp((p-.07)/.93*N,0,N-.001),idx=Math.floor(k),fr=k-idx;
+  hero.classList.toggle('on',inHero);ctl.classList.toggle('on',!inHero);hint.style.opacity=p<.03?1:0;
+  if(idx!==shown){shown=idx;dt.textContent=CONTROLS[idx][0];dd.textContent=CONTROLS[idx][1];dots.forEach((d,i)=>d.classList.toggle('on',i===idx))}
+  const h=seg(p,0,.07);
+  camera.position.set(0,n?4:4.5,n?48:34);camera.lookAt(0,n?2.2:1.5,0);
+  const py=n?-1.8:-5.8,R=n?6:9.4,ry=py+(n?4.4:4.6);
+  phone.position.set(0,py+Math.sin(t*.8)*.12,0);phone.scale.setScalar(n?.92:1);
+  phone.rotation.set(-.06+st.py*.08,st.px*.3+Math.sin(t*.4)*.05,0);
+  // ring holds on each control, then turns to the next
+  const rot=lerp(Math.sin(t*.25)*.35+.6,-(idx+(idx<N-1?ease(clamp((fr-.55)/.45)):0))*STEP,h);
+  cards.forEach((c,i)=>{
+    const a=i*STEP+rot,cz=Math.cos(a),f=Math.pow(Math.max(0,cz),6);
+    c.position.set(Math.sin(a)*R,ry+Math.sin(a*2+t*.6)*.15+f*.4,cz*R*.8);
+    c.quaternion.copy(camera.quaternion);
+    c.scale.setScalar((n?.74:.72)*(1+.3*f));
+    const active=!inHero&&i===idx&&(fr<.8||idx===N-1);
+    c.material=active?c.userData.on:c.userData.off;
+    c.material.opacity=lerp(.45,1,clamp(cz*1.4+.9));c.userData.sh.material.opacity=clamp(cz+.3)});
+  st.renderer.render(scene,camera);requestAnimationFrame(frame)}
+frame();
+}
+</script>
+</body></html>
