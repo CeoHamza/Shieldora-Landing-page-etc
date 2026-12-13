@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Concept C: depth layers. Shieldora</title>
+<link rel="icon" href="img/favicon.svg"><link rel="stylesheet" href="base.css">
+<style>
+.hero{background:linear-gradient(180deg,#DDEBE1 0%,#EEF5F0 55%,#fff 100%);text-align:center;overflow:hidden;padding-bottom:40px}
+.hero h1{margin-top:64px}
+.hero .lead{margin:22px auto 30px}
+.small{font-size:14px;color:var(--mid);margin-top:14px}
+.scene{height:760px;perspective:1200px;perspective-origin:50% 20%;position:relative;margin-top:30px}
+.world{position:absolute;left:50%;top:40px;width:0;height:0;transform-style:preserve-3d}
+.layer{position:absolute;transform-style:preserve-3d;will-change:transform}
+.ph{width:280px;margin-left:-140px;border-radius:44px;border:10px solid #0b0c0d;overflow:hidden;box-shadow:0 60px 90px -50px rgba(22,38,31,.65);background:#0b0c0d}
+.ph img{width:100%}
+.layer .note{margin-left:-160px;text-align:left}
+.ground{position:absolute;left:50%;top:620px;width:900px;height:200px;margin-left:-450px;background:radial-gradient(closest-side,rgba(22,38,31,.16),rgba(22,38,31,0))}
+.controls{padding:110px 0 130px;text-align:center}
+.controls .lead{margin:16px auto 0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:56px auto 0;max-width:880px;text-align:left;perspective:1400px}
+.grid div{padding:22px 22px 24px;border-top:1px solid var(--line);transition:transform .6s}
+.grid h3{font:600 17px var(--sans);margin-bottom:4px}
+.grid p{font-size:15px;color:var(--mid)}
+.foot{background:#16261F;color:#fff;padding:96px 0;text-align:center}
+.foot .lead{color:#b9c8bf;margin:16px auto 28px}
+@media (max-width:760px){
+  .hero h1{margin-top:28px}
+  .scene{height:560px;margin-top:10px}
+  .ph{width:180px;margin-left:-90px;border-radius:34px;border-width:7px}
+  .layer .note{width:250px;margin-left:-125px;font-size:12px;padding:10px 12px}.layer .note b{font-size:12px}.layer .note b span{font-size:11px}.layer .note img{width:28px;height:28px}
+  .ground{top:440px;width:500px;margin-left:-250px}
+  .grid{grid-template-columns:1fr}
+  .controls{padding:80px 0 90px}
+}
+</style></head><body>
+<section class="hero"><div class="wrap">
+  <nav class="nav"><a class="brand" href="#"><img src="img/logo-mark.svg" alt="">Shieldora</a><a class="btn light" href="#">Join the waitlist</a></nav>
+  <h1>You get told.<br>That’s the whole point.</h1>
+  <p class="lead">Tells you when an adult site is blocked on your child’s iPhone, and when the filter stops running. It blocks adult sites too.</p>
+  <a class="btn" href="#">Join the waitlist</a>
+  <p class="small"><b>Coming soon.</b> The waitlist is for early access.</p>
+</div>
+  <div class="scene" id="scene">
+    <div class="ground"></div>
+    <div class="world" id="world">
+      <div class="layer" data-x="-300" data-y="70" data-z="-220" data-ry="22" data-sx="-120" data-sz="-80"><div class="ph"><img src="img/parent-activity.jpg" alt="Activity: every alert across both children, today and yesterday"></div></div>
+      <div class="layer" data-x="300" data-y="70" data-z="-220" data-ry="-22" data-sx="120" data-sz="-80"><div class="ph"><img src="img/parent-child-layla.jpg" alt="Layla's page: when her phone was last heard from and recent alerts"></div></div>
+      <div class="layer" data-x="0" data-y="0" data-z="0" data-ry="0" data-sx="0" data-sz="0"><div class="ph"><img src="img/parent-home.jpg" alt="Home: Layla and Noah with their alerts today and this week"></div></div>
+      <div class="layer" data-x="-170" data-y="110" data-z="90" data-ry="8" data-sx="-60" data-sy="-90" data-sz="60" aria-hidden="true"><div class="note"><img src="img/favicon.svg" alt=""><div><b>Update about Layla’s iPhone<span>now</span></b><p>A site was blocked on Layla’s iPhone</p></div></div></div>
+      <div class="layer" data-x="190" data-y="340" data-z="130" data-ry="-8" data-sx="70" data-sy="-150" data-sz="80" aria-hidden="true"><div class="note"><img src="img/favicon.svg" alt=""><div><b>Update about Noah’s iPhone<span>2m ago</span></b><p>Web filtering may be off on Noah’s iPhone</p></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="controls"><div class="wrap">
+  <h2>Nine controls, set once</h2>
+  <p class="lead">You set them once from your own phone, and nothing on your child’s phone turns them off.</p>
+  <div class="grid" id="grid">
+    <div><h3>SafeSearch</h3><p>Safe results on Google, Bing and DuckDuckGo.</p></div>
+    <div><h3>Block piracy streaming sites</h3><p>Blocks known piracy streaming sites. New ones appear all the time, so it won’t catch every one.</p></div>
+    <div><h3>Social apps and schedules</h3><p>Block apps like Instagram, TikTok and Snapchat all the time, or only at set times such as bedtime.</p></div>
+    <div><h3>Browsers</h3><p>Safari is filtered. Other browsers are blocked unless you allow one.</p></div>
+    <div><h3>Installing apps</h3><p>Stops new apps being installed, including a second browser to get around the filter.</p></div>
+    <div><h3>Account changes</h3><p>Stops the Apple Account being signed out of or changed, and stops leaving Family Sharing.</p></div>
+    <div><h3>Passcode changes</h3><p>Stops the phone’s passcode being changed or removed.</p></div>
+    <div><h3>Automatic date and time</h3><p>Keeps the clock set automatically where iOS allows it, so a schedule can’t be stepped around by changing the time.</p></div>
+    <div><h3>Explicit music, podcasts and news</h3><p>Blocks material marked explicit in Apple Music, Podcasts and News.</p></div>
+  </div>
+</div></section>
+
+<section class="foot"><div class="wrap">
+  <h2>Be one of the first families on Shieldora</h2>
+  <p class="lead">Join the waitlist and we’ll email you when Shieldora is ready for your family’s devices.</p>
+  <a class="btn light" href="#">Join the waitlist</a>
+</div></section>
+<div class="label">Concept C: depth layers &nbsp;<a href="index.html">All concepts</a></div>
+
+<script>
+const layers=[...document.querySelectorAll('.layer')],world=document.getElementById('world'),scene=document.getElementById('scene');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let tx=0,ty=0,cx=0,cy=0;
+addEventListener('pointermove',e=>{tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5});
+function tick(){
+  const small=innerWidth<760,k=small?.42:1;
+  const r=scene.getBoundingClientRect();
+  // 0 when scene top is at viewport bottom area, 1 as it scrolls up
+  const s=reduce?.5:Math.max(0,Math.min(1,(innerHeight-r.top)/(innerHeight+r.height*.4)));
+  cx+=(tx-cx)*.06;cy+=(ty-cy)*.06;
+  world.style.transform=`rotateX(${10-s*6-cy*4}deg) rotateY(${cx*10}deg)`;
+  for(const l of layers){const d=l.dataset,
+    x=(+d.x+(+d.sx||0)*s)*k*(small&&l.querySelector('.note')?.35:1), y=(+d.y+(+d.sy||0)*s)*(small&&l.querySelector('.note')?.9:k), z=(+d.z+(+d.sz||0)*s)*k;
+    l.style.transform=`translate3d(${x}px,${y}px,${z}px) rotateY(${+d.ry*(1-s*.4)}deg)`}
+  requestAnimationFrame(tick)}
+tick();
+</script>
+</body></html>

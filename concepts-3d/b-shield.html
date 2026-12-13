@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Concept B: 3D shield. Shieldora</title>
+<link rel="icon" href="img/favicon.svg"><link rel="stylesheet" href="base.css">
+<style>
+.hero{background:radial-gradient(120% 80% at 70% 40%,#1d3428 0%,#16261F 55%,#111d17 100%);color:#fff;overflow:hidden}
+.hero .brand{color:#fff}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;align-items:center;min-height:700px;padding-bottom:60px}
+.hero h1{font-size:clamp(38px,4.6vw,60px)}
+@media (min-width:861px){.nw{white-space:nowrap}}
+.hero .lead{color:#b9c8bf;margin:22px 0 30px}
+.small{font-size:14px;color:#9fb2a7;margin-top:14px}
+.small b{color:#fff}
+#gl{width:100%;height:600px;display:block;touch-action:pan-y}
+.fallback{display:none;width:280px;margin:auto}
+.no-gl #gl{display:none}.no-gl .fallback{display:block}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:34px}
+.chips span{font-size:13px;color:#d6e2da;border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:6px 12px}
+.split{padding:120px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+.phone{width:300px;margin:auto;border-radius:46px;border:10px solid #0b0c0d;box-shadow:0 50px 80px -40px rgba(22,38,31,.6);overflow:hidden}
+.alerts{display:grid;gap:12px;margin-top:30px}
+.alerts .note{width:100%;max-width:440px;background:var(--panel);box-shadow:none}
+.foot{background:#16261F;color:#fff;padding:96px 0;text-align:center}
+.foot .lead{color:#b9c8bf;margin:16px auto 28px}
+@media (max-width:860px){
+  .hero-grid{grid-template-columns:1fr;text-align:center;min-height:0}
+  .hero .lead{margin-left:auto;margin-right:auto}
+  .chips{justify-content:center}
+  #gl{height:290px}
+  .hero-grid > .glbox{order:-1}
+  .two{grid-template-columns:1fr;gap:44px}
+  .phone{width:250px}
+  .split{padding:80px 0}
+}
+</style></head><body>
+<section class="hero"><div class="wrap">
+  <nav class="nav"><a class="brand" href="#"><img src="img/logo-mark.svg" alt="">Shieldora</a><a class="btn light" href="#">Join the waitlist</a></nav>
+  <div class="hero-grid">
+    <div>
+      <h1>You get told.<br><span class="nw">That’s the whole point.</span></h1>
+      <p class="lead">Tells you when an adult site is blocked on your child’s iPhone, and when the filter stops running. It blocks adult sites too.</p>
+      <a class="btn light" href="#">Join the waitlist</a>
+      <p class="small"><b>Coming soon.</b> The waitlist is for early access.</p>
+      <div class="chips"><span>SafeSearch</span><span>Piracy sites</span><span>Social app schedules</span><span>Browsers</span><span>App installs</span><span>Passcode changes</span></div>
+    </div>
+    <div class="glbox"><canvas id="gl" aria-label="The Shieldora shield, turning slowly"></canvas><img class="fallback" src="img/logo-mark.svg" alt="Shieldora shield"></div>
+  </div>
+</div></section>
+
+<section class="split"><div class="wrap two">
+  <img class="phone" src="img/parent-child-layla.jpg" alt="Layla's page in the parent app: when her phone was last heard from and her recent alerts">
+  <div>
+    <h2>A notification lands on your phone.</h2>
+    <p class="lead" style="margin-top:18px">When an adult site is blocked, protection is turned off, web filtering may be off, a browser is allowed, or your child’s phone goes quiet, you get a notification with the child, the device and the time.</p>
+    <div class="alerts">
+      <div class="note"><img src="img/favicon.svg" alt=""><div><b>Update about Layla’s iPhone<span>now</span></b><p>A site was blocked on Layla’s iPhone</p></div></div>
+      <div class="note"><img src="img/favicon.svg" alt=""><div><b>Update about Layla’s iPhone<span>yesterday</span></b><p>Protection was turned off on Layla’s iPhone</p></div></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="foot"><div class="wrap">
+  <h2>Be one of the first families on Shieldora</h2>
+  <p class="lead">Join the waitlist and we’ll email you when Shieldora is ready for your family’s devices.</p>
+  <a class="btn light" href="#">Join the waitlist</a>
+</div></section>
+<div class="label">Concept B: 3D shield &nbsp;<a href="index.html">All concepts</a></div>
+
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from './vendor/RoomEnvironment.js';
+const canvas=document.getElementById('gl');
+let renderer;
+try{renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true})}catch(e){document.body.classList.add('no-gl');throw e}
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=.85;
+const scene=new THREE.Scene();
+const pmrem=new THREE.PMREMGenerator(renderer);
+scene.environment=pmrem.fromScene(new RoomEnvironment(),0.04).texture;
+const camera=new THREE.PerspectiveCamera(32,1,.1,100);camera.position.set(0,0,38);
+
+// Shield outline from the logo path (24 unit box), y flipped, centred
+const P=(x,y)=>new THREE.Vector2(x-12,11.5-y);
+function shieldShape(k=1){
+  const s=new THREE.Shape(),p=(x,y)=>{const v=P(x,y);return [v.x*k,v.y*k]};
+  s.moveTo(...p(12,2.2));s.lineTo(...p(3.8,5.4));s.lineTo(...p(3.8,11.4));
+  s.bezierCurveTo(...p(3.8,16),...p(7,19.3),...p(12,20.8));
+  s.bezierCurveTo(...p(17,19.3),...p(20.2,16),...p(20.2,11.4));
+  s.lineTo(...p(20.2,5.4));s.lineTo(...p(12,2.2));return s}
+const group=new THREE.Group();scene.add(group);
+const green=new THREE.MeshPhysicalMaterial({color:0x1d5634,metalness:.35,roughness:.42,clearcoat:.8,clearcoatRoughness:.3});
+const gold=new THREE.MeshPhysicalMaterial({color:0xdcb978,metalness:1,roughness:.28});
+const white=new THREE.MeshPhysicalMaterial({color:0xffffff,roughness:.35,clearcoat:.6});
+const body=new THREE.Mesh(new THREE.ExtrudeGeometry(shieldShape(1),{depth:2.4,bevelEnabled:true,bevelThickness:.5,bevelSize:.35,bevelSegments:6,curveSegments:40}),green);
+body.geometry.translate(0,0,-1.2);group.add(body);
+const rim=new THREE.Mesh(new THREE.ExtrudeGeometry(shieldShape(1.1),{depth:1.6,bevelEnabled:true,bevelThickness:.3,bevelSize:.25,bevelSegments:4,curveSegments:40}),gold);
+rim.geometry.translate(0,0,-1.4);group.add(rim);
+// check mark
+const pts=[P(8.2,12.1),P(10.8,14.7),P(15.8,9.5)].map(v=>new THREE.Vector3(v.x,v.y,1.85));
+const path=new THREE.CurvePath();path.add(new THREE.LineCurve3(pts[0],pts[1]));path.add(new THREE.LineCurve3(pts[1],pts[2]));
+group.add(new THREE.Mesh(new THREE.TubeGeometry(path,64,.62,20,false),white));
+pts.forEach(p=>{const b=new THREE.Mesh(new THREE.SphereGeometry(.62,24,16),white);b.position.copy(p);group.add(b)});
+const key=new THREE.DirectionalLight(0xffffff,1.6);key.position.set(6,10,12);scene.add(key);
+const fill=new THREE.DirectionalLight(0x9fd7b2,.6);fill.position.set(-10,-4,6);scene.add(fill);
+
+function size(){const w=canvas.clientWidth,h=canvas.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;
+  camera.position.z=w<500?50:46;camera.updateProjectionMatrix()}
+addEventListener('resize',size);size();
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let tx=0,ty=0,cx=0,cy=0;
+addEventListener('pointermove',e=>{tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5});
+const t0=performance.now();
+(function loop(){
+  const t=(performance.now()-t0)/1000,s=Math.min(scrollY/700,1);
+  cx+=(tx-cx)*.05;cy+=(ty-cy)*.05;
+  group.rotation.y=(reduce?-.35:Math.sin(t*.45)*.5-.25)+cx*.7+s*1.2;
+  group.rotation.x=.08+cy*.35;
+  group.position.y=reduce?0:Math.sin(t*.9)*.35;
+  renderer.render(scene,camera);requestAnimationFrame(loop)})();
+</script>
+</body></html>

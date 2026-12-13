@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Concept A: 3D phone. Shieldora</title>
+<link rel="icon" href="img/favicon.svg"><link rel="stylesheet" href="base.css">
+<style>
+.hero{background:linear-gradient(180deg,#E3EEE6 0%,#F4F8F5 70%,#fff 100%);overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:24px;min-height:720px;padding-bottom:40px}
+.hero-copy h1{font-size:clamp(38px,4.6vw,60px)}
+@media (min-width:861px){.nw{white-space:nowrap}}
+.hero-copy .lead{margin:22px 0 30px}
+.small{font-size:14px;color:var(--mid);margin-top:14px}
+.stage{perspective:1400px;height:700px;display:flex;align-items:center;justify-content:center;position:relative}
+.rig{transform-style:preserve-3d;will-change:transform;position:relative}
+.device{width:300px;height:652px;position:relative;transform-style:preserve-3d}
+.face,.edge,.back{position:absolute;inset:0;border-radius:52px}
+.face{background:#0b0c0d;padding:11px;box-shadow:inset 0 0 0 2px #2c3430;transform:translateZ(0)}
+.face img{width:100%;height:100%;object-fit:cover;border-radius:42px}
+.face::after{content:"";position:absolute;inset:0;border-radius:52px;background:linear-gradient(115deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,0) 32%);pointer-events:none}
+.island{position:absolute;top:22px;left:50%;width:92px;height:27px;margin-left:-46px;background:#000;border-radius:20px}
+.edge{background:linear-gradient(90deg,#6f7a74,#c9d1cc 18%,#8f9a94 50%,#d5dcd7 82%,#6c7671)}
+.back{background:linear-gradient(160deg,#1f3a2c,#122019);transform:translateZ(-15px) rotateY(180deg);display:flex;align-items:center;justify-content:center}
+.back img{width:70px;opacity:.9}
+.floor{position:absolute;bottom:30px;left:50%;width:360px;height:60px;margin-left:-180px;background:radial-gradient(closest-side,rgba(22,38,31,.28),rgba(22,38,31,0));transform:rotateX(80deg) translateZ(-340px)}
+.notes{position:absolute;top:110px;left:-150px;transform-style:preserve-3d}
+.notes .note{position:absolute;left:0;opacity:0;transform:translateZ(110px) translateY(-24px);animation:drop 12s infinite}
+.notes .note:nth-child(1){top:0;animation-delay:0s}
+.notes .note:nth-child(2){top:92px;animation-delay:3s;transform:translateZ(70px)}
+.notes .note:nth-child(3){top:184px;animation-delay:6s}
+@keyframes drop{0%{opacity:0;transform:translateZ(130px) translateY(-26px)}5%,70%{opacity:1;transform:translateZ(110px) translateY(0)}78%,100%{opacity:0;transform:translateZ(110px) translateY(8px)}}
+.notes .note:nth-child(2){animation-name:drop2}
+@keyframes drop2{0%{opacity:0;transform:translateZ(80px) translateY(-26px)}5%,70%{opacity:1;transform:translateZ(60px) translateY(0)}78%,100%{opacity:0;transform:translateZ(60px) translateY(8px)}}
+/* section after hero */
+.dark{background:#16261F;color:#fff;padding:120px 0}
+.dark .lead{color:#b9c8bf}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.alerts{display:grid;gap:12px}
+.alerts .note{width:100%;max-width:420px;color:var(--ink)}
+.next{padding:110px 0 140px}
+.screens{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:48px;perspective:1600px}
+.screens figure{transform-style:preserve-3d;transition:transform .5s}
+.screens img{border-radius:34px;border:8px solid #0b0c0d;box-shadow:0 40px 60px -30px rgba(22,38,31,.5)}
+.screens figure:nth-child(1){transform:rotateY(14deg)}
+.screens figure:nth-child(3){transform:rotateY(-14deg)}
+.screens figcaption{font-size:15px;color:var(--mid);margin-top:16px;text-align:center}
+@media (max-width:860px){
+  .hero-grid{grid-template-columns:1fr;text-align:center;padding-top:24px;min-height:0}
+  .hero-copy .lead{margin-left:auto;margin-right:auto}
+  .stage{height:560px;margin-top:-10px}
+  .device{width:236px;height:513px}
+  .face,.edge,.back{border-radius:42px}.face img{border-radius:34px}.island{width:72px;margin-left:-36px;height:22px;top:18px}
+  .notes{left:-30px;top:40px}
+  .note{width:300px}
+  .two{grid-template-columns:1fr;gap:36px}
+  .screens{grid-template-columns:1fr 1fr;gap:16px}.screens figure:nth-child(3){display:none}
+  .dark{padding:84px 0}.next{padding:80px 0 100px}
+}
+</style></head><body>
+<section class="hero"><div class="wrap">
+  <nav class="nav"><a class="brand" href="#"><img src="img/logo-mark.svg" alt="">Shieldora</a><a class="btn light" href="#">Join the waitlist</a></nav>
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <h1>You get told.<br><span class="nw">That’s the whole point.</span></h1>
+      <p class="lead">Tells you when an adult site is blocked on your child’s iPhone, and when the filter stops running. It blocks adult sites too.</p>
+      <a class="btn" href="#">Join the waitlist</a>
+      <p class="small"><b>Coming soon.</b> The waitlist is for early access.</p>
+    </div>
+    <div class="stage" id="stage">
+      <div class="rig" id="rig">
+        <div class="device" id="device">
+          <div class="back"><img src="img/logo-mark.svg" alt=""></div>
+          <!-- edges are added by script -->
+          <div class="face"><img src="img/parent-home.jpg" alt="The parent app's Home screen showing Layla and Noah, when each phone was last heard from, and their alerts today and this week"><div class="island"></div></div>
+        </div>
+        <div class="notes" aria-hidden="true">
+          <div class="note"><img src="img/favicon.svg" alt=""><div><b>Update about Layla’s iPhone<span>now</span></b><p>A site was blocked on Layla’s iPhone</p></div></div>
+          <div class="note"><img src="img/favicon.svg" alt=""><div><b>Update about Noah’s iPhone<span>now</span></b><p>Protection was turned off on Noah’s iPhone</p></div></div>
+          <div class="note"><img src="img/favicon.svg" alt=""><div><b>Update about Layla’s iPhone<span>now</span></b><p>Web filtering may be off on Layla’s iPhone</p></div></div>
+        </div>
+        <div class="floor"></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="dark"><div class="wrap two">
+  <div><h2>A notification lands on your phone.</h2>
+  <p class="lead" style="margin-top:18px">When an adult site is blocked, protection is turned off, web filtering may be off, a browser is allowed, or your child’s phone goes quiet, you get a notification with the child, the device and the time. You don’t have to go and check.</p></div>
+  <div class="alerts">
+    <div class="note"><img src="img/favicon.svg" alt=""><div><b>Update about Layla’s iPhone<span>now</span></b><p>A site was blocked on Layla’s iPhone</p></div></div>
+    <div class="note"><img src="img/favicon.svg" alt=""><div><b>Update about Layla’s iPhone<span>7:52 am</span></b><p>Likely pop-ups or redirects were blocked on Layla’s iPhone</p></div></div>
+    <div class="note"><img src="img/favicon.svg" alt=""><div><b>Update about Layla’s iPhone<span>yesterday</span></b><p>Protection was turned off on Layla’s iPhone</p></div></div>
+  </div>
+</div></section>
+
+<section class="next"><div class="wrap">
+  <h2 style="text-align:center">What you’ll open on your own phone</h2>
+  <div class="screens">
+    <figure><img src="img/parent-activity.jpg" alt="Activity screen"><figcaption>Today and yesterday, in order</figcaption></figure>
+    <figure><img src="img/parent-child-layla.jpg" alt="Layla's page"><figcaption>One page for each child</figcaption></figure>
+    <figure><img src="img/child-set-up.jpg" alt="The child app"><figcaption>What your child sees</figcaption></figure>
+  </div>
+</div></section>
+<div class="label">Concept A: 3D phone &nbsp;<a href="index.html">All concepts</a></div>
+
+<script>
+// thickness: stack edge layers behind the face
+const dev=document.getElementById('device'),face=dev.querySelector('.face');
+for(let i=1;i<=14;i++){const e=document.createElement('div');e.className='edge';e.style.transform=`translateZ(${-i}px)`;dev.insertBefore(e,face)}
+const rig=document.getElementById('rig'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let tx=0,ty=0,cx=0,cy=0;
+addEventListener('pointermove',e=>{tx=(e.clientX/innerWidth-.5);ty=(e.clientY/innerHeight-.5)});
+function tick(){
+  const s=Math.min(scrollY/600,1);
+  cx+=(tx-cx)*.06;cy+=(ty-cy)*.06;
+  const t=reduce?0:performance.now()/1000;
+  const ry=-24+s*20+cx*14+Math.sin(t*.6)*3, rx=8-s*6-cy*8;
+  rig.style.transform=`rotateX(${rx}deg) rotateY(${ry}deg) translateY(${s*-30}px)`;
+  requestAnimationFrame(tick)}
+tick();
+</script>
+</body></html>
