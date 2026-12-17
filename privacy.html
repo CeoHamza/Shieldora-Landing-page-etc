@@ -56,17 +56,18 @@ footer a{color:var(--mid)}
   </nav>
 
   <h1>Privacy Policy</h1>
-  <p class="status">Version 0.5 · Australia · Last updated 13 November 2026</p>
+  <p class="status">Version 0.6 · Australia · Last updated 16 December 2026</p>
 
   <div class="draftbox">
     <h2>This is a draft, and we would rather say so</h2>
     <p>This version describes how Shieldora works now, including our filtering resolver and the block alerts it makes possible. It has not yet been reviewed by a lawyer. That review is under way, and the reviewed version will replace this page.</p>
-    <p>Shieldora is in early testing and is not yet available to the public. The sections on children's data and consent are the ones most likely to change after review. If they change in a way that matters, we will email account holders before it takes effect.</p>
+    <p><strong>What changed in version 0.6:</strong> a parent can now add their own sites to block for a child (3.3, 3.4 and 7); three confirmations are recorded at sign-up (3.1 and 6); the child is shown a privacy notice on their phone and has their own privacy page (5); and a block by Cloudflare's family filter is now labelled "Adult filter" in the app (4).</p>
+    <p>Shieldora is in early access, by invitation. The sections on children's data and consent are the ones most likely to change after review. If they change in a way that matters, we will email account holders before it takes effect.</p>
   </div>
 
   <article>
 <h2>Version and scope</h2>
-<table><tr><td><strong>Policy version</strong></td><td><code>v0.5-draft</code></td></tr><tr><td><strong>Applies to</strong></td><td>Users in <strong>Australia</strong></td></tr><tr><td><strong>Not yet covered</strong></td><td>United States (COPPA), EU/UK (GDPR), all other markets</td></tr></table>
+<table><tr><td><strong>Policy version</strong></td><td><code>v0.6-draft</code></td></tr><tr><td><strong>Applies to</strong></td><td>Users in <strong>Australia</strong></td></tr><tr><td><strong>Not yet covered</strong></td><td>United States (COPPA), EU/UK (GDPR), all other markets</td></tr></table>
 <hr>
 <h2>1. Who we are</h2>
 <p>Shieldora is an iOS content-protection app for families. It is operated by:</p>
@@ -127,6 +128,10 @@ work against that. So:</p>
 <tr>
 <td>A display name, if you give one</td>
 <td>So a second parent on the account is named; optional, left blank if you do not provide it</td>
+</tr>
+<tr>
+<td>Three confirmations you tick at sign-up: that you are 18 or over with parental responsibility for each child, that each phone you set up as a child's phone is used by that child, and that you use the parent side on your own device. We keep which wording you were shown and when you ticked it.</td>
+<td>A record that the person who agreed is the child's parent or guardian</td>
 </tr>
 <tr>
 <td>Account timestamps (created, last signed in)</td>
@@ -236,6 +241,10 @@ logs nothing. What each does with them:</p>
   3.4), our resolver also blocks that service's own website domains for that
   child's devices only. The decision is made inside our resolver from a short
   list we publish in the app (for example instagram.com for Instagram).</li>
+<li><strong>Sites a parent blocks.</strong> If a parent adds a site to a child's own
+  block list (see 3.4), our resolver also blocks that site, and anything under
+  it, for that child's devices only. The decision is made inside our resolver
+  from the list the parent typed; Cloudflare is not asked about these names.</li>
 <li>Shieldora's app makes periodic test lookups to confirm web filtering is working, and records only a time per device, never a website.</li>
 <li>Our resolver keeps hourly totals of how many lookups it answered, served from cache, blocked, or failed, for 90 days. These are counts only, with no website, device or address.</li>
 <li><strong>Cloudflare</strong> receives the lookup in order to answer it. Cloudflare states
@@ -279,6 +288,10 @@ a child does.</p>
   the child tried to open the app during a schedule.</li>
 <li><strong>Piracy streaming sites:</strong> whether a parent has turned on blocking of
   piracy streaming sites for a child (off unless turned on).</li>
+<li><strong>Blocked sites:</strong> the list of sites a parent has added to block for a
+  child (none unless the parent adds one, and at most 100). We store <strong>only
+  the site names the parent typed</strong>. This is the parent's list, not a record
+  of anything the child did.</li>
 <li><strong>Detailed block alerts:</strong> whether a parent has turned on the optional
   detailed alerts described below (off unless turned on, and only where the
   feature is available).</li>
@@ -316,6 +329,11 @@ a child does.</p>
   time of the first block, and a count. No address. In the app only; <strong>no
   notification or email</strong>. We are not told, and do not record, attempts to open
   the blocked app itself.</li>
+<li><strong>A site on the parent's own block list was blocked</strong>, for a child whose
+  parent added sites: which device, the time of the first block, and a count.
+  No address, unless the parent has turned on detailed block alerts (below).
+  In the app only; <strong>no notification or email</strong>, because the parent asked
+  for the block.</li>
 <li><strong>Detailed block alerts, an optional feature that may
   not be available yet.</strong> Shieldora includes an optional setting, "more detail
   on block alerts", which <strong>may not be offered in your version of the app</strong>.
@@ -400,8 +418,9 @@ and the social app domain lists are maintained by people, and a list can be
 wrong about a site; the app describes such a block as "Streaming site blocked
 (piracy list)" so it is clear the description comes from the list, and the
 setting says the list will not catch every piracy site. In the same way, a
-block from Cloudflare's family filter is shown as "Family filter", not
-"Adult", because we are not told why Cloudflare blocked it and its filter can
+block from Cloudflare's family filter is shown as "Adult filter", which names
+the filter and does not say the site is adult content, because we are not told
+why Cloudflare blocked it and its filter can
 be wrong (for example, it has classed some anime streaming sites as adult). <strong>No filter
 catches everything.</strong> What Shieldora offers is not a promise that nothing is
 ever seen, and not a report of what was blocked, but filtering plus a clear
@@ -417,6 +436,16 @@ dashboard or change anything.</p>
 <p>We collect, about a child: a display name or nickname the parent chooses. We
 encourage a nickname over a real name. We do not ask for or store a child's
 age or date of birth.</p>
+<p><strong>The child is told.</strong> When Shieldora is set up on a child's phone, the phone
+shows the child a short privacy notice in plain words: what Shieldora keeps,
+why, who can see it, how long it is kept, and how to ask questions or ask for
+it to stop. The child can open it again at any time from the app. There is
+also a privacy page written for children and teenagers at
+<a href="kids-privacy.html">shieldora.app/kids-privacy</a>.</p>
+<p><strong>The Children's Online Privacy Code.</strong> The Australian privacy regulator's
+Children's Online Privacy Code applies to services like ours from 10 December
+2027. We have chosen to follow it now, and the sign-up confirmations in 3.1,
+the child's notice and the children's privacy page are part of that.</p>
 <hr />
 <h2>6. Parental consent, and how we use data</h2>
 <p>The parent sets up the account, links each child's device, and must approve
@@ -425,7 +454,8 @@ protection off, allowing a browser, turning safe search off, unlinking a device,
 deleting or shortening a social app schedule, deleting the account). Changes that <strong>increase</strong> protection need no code, so a
 parent who cannot reach their authenticator can always restore it. Each time a
 parent consents we record <strong>when</strong>, <strong>how</strong>, and <strong>which version of this notice</strong>
-they were shown.</p>
+they were shown. At sign-up the parent also ticks the three confirmations in
+3.1, each in its own box, and none is ticked for them.</p>
 <p>We use the information above only to: run accounts and sign parents in; verify
 protection changes with two-factor; apply and update filtering on a child's
 device; detect that protection has stopped and alert the parent; send those
@@ -450,7 +480,7 @@ global constant:</p>
 <td>While the account is open</td>
 </tr>
 <tr>
-<td>"A site was blocked", "streaming site blocked", "app's website blocked" and other protection-status events</td>
+<td>"A site was blocked", "streaming site blocked", "app's website blocked", "site on your block list blocked" and other protection-status events</td>
 <td><strong>90 days</strong>, then deleted</td>
 </tr>
 <tr>
@@ -466,7 +496,7 @@ global constant:</p>
 <td>Removed 24 hours after the burst closes</td>
 </tr>
 <tr>
-<td>Which social apps, streaming blocking and other settings a parent chose</td>
+<td>Which social apps, blocked sites, streaming blocking and other settings a parent chose</td>
 <td>While the child profile exists</td>
 </tr>
 <tr>
@@ -484,6 +514,10 @@ global constant:</p>
 <tr>
 <td>Social app schedules</td>
 <td>While the child profile exists, or until the parent deletes the schedule</td>
+</tr>
+<tr>
+<td>Sign-up confirmations and consent records</td>
+<td>While the account is open</td>
 </tr>
 <tr>
 <td>Waitlist sign-ups</td>
