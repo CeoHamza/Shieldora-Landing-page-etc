@@ -56,18 +56,18 @@ footer a{color:var(--mid)}
   </nav>
 
   <h1>Privacy Policy</h1>
-  <p class="status">Version 0.6 · Australia · Last updated 16 December 2026</p>
+  <p class="status">Version 0.7 · Australia · Last updated 22 December 2026</p>
 
   <div class="draftbox">
     <h2>This is a draft, and we would rather say so</h2>
     <p>This version describes how Shieldora works now, including our filtering resolver and the block alerts it makes possible. It has not yet been reviewed by a lawyer. That review is under way, and the reviewed version will replace this page.</p>
-    <p><strong>What changed in version 0.6:</strong> a parent can now add their own sites to block for a child (3.3, 3.4 and 7); three confirmations are recorded at sign-up (3.1 and 6); the child is shown a privacy notice on their phone and has their own privacy page (5); and a block by Cloudflare's family filter is now labelled "Adult filter" in the app (4).</p>
+    <p><strong>What changed in version 0.7:</strong> a parent can now choose to get a notification when a site on their own block list is blocked (3.3), and we describe the weekly summary we send to parents (6). Neither collects any new information about a child.</p>
     <p>Shieldora is in early access, by invitation. The sections on children's data and consent are the ones most likely to change after review. If they change in a way that matters, we will email account holders before it takes effect.</p>
   </div>
 
   <article>
 <h2>Version and scope</h2>
-<table><tr><td><strong>Policy version</strong></td><td><code>v0.6-draft</code></td></tr><tr><td><strong>Applies to</strong></td><td>Users in <strong>Australia</strong></td></tr><tr><td><strong>Not yet covered</strong></td><td>United States (COPPA), EU/UK (GDPR), all other markets</td></tr></table>
+<table><tr><td><strong>Policy version</strong></td><td><code>v0.7-draft</code></td></tr><tr><td><strong>Applies to</strong></td><td>Users in <strong>Australia</strong></td></tr><tr><td><strong>Not yet covered</strong></td><td>United States (COPPA), EU/UK (GDPR), all other markets</td></tr></table>
 <hr>
 <h2>1. Who we are</h2>
 <p>Shieldora is an iOS content-protection app for families. It is operated by:</p>
@@ -332,8 +332,9 @@ a child does.</p>
 <li><strong>A site on the parent's own block list was blocked</strong>, for a child whose
   parent added sites: which device, the time of the first block, and a count.
   No address, unless the parent has turned on detailed block alerts (below).
-  In the app only; <strong>no notification or email</strong>, because the parent asked
-  for the block.</li>
+  It shows in the app. <strong>We do not send a notification unless the parent
+  turns on "Blocked site notifications" in Settings</strong>, which is off to start
+  with. That notification never names the site, and we never email about it.</li>
 <li><strong>Detailed block alerts, an optional feature that may
   not be available yet.</strong> Shieldora includes an optional setting, "more detail
   on block alerts", which <strong>may not be offered in your version of the app</strong>.
@@ -461,6 +462,12 @@ protection changes with two-factor; apply and update filtering on a child's
 device; detect that protection has stopped and alert the parent; send those
 alerts by push notification and email; manage the subscription; provide support;
 keep the service secure and investigate abuse; and meet our legal obligations.</p>
+<p><strong>Weekly summary.</strong> Once a week, on Sunday evening Perth time, we
+send each parent a short push notification and an email. It says how many sites
+were blocked on each child's device that week and lists any alerts that needed
+attention, with their times. It uses the same information as alerts, never names a
+site, and is not marketing. A parent can turn it off from the link at the bottom of
+the email, or in Settings in app versions that have the switch.</p>
 <p><strong>We do not</strong> use any of it for advertising, marketing profiles, or training
 machine-learning models.</p>
 <hr />
@@ -506,6 +513,10 @@ global constant:</p>
 <tr>
 <td>Alert history (which alerts fired, and that they were sent)</td>
 <td><strong>365 days</strong></td>
+</tr>
+<tr>
+<td>When, and whether, each weekly summary was sent (not what it said)</td>
+<td><strong>90 days</strong></td>
 </tr>
 <tr>
 <td>Delivery checks ("check alerts reach you")</td>
