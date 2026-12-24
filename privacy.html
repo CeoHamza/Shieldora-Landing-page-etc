@@ -56,18 +56,18 @@ footer a{color:var(--mid)}
   </nav>
 
   <h1>Privacy Policy</h1>
-  <p class="status">Version 0.7 · Australia · Last updated 23 December 2026</p>
+  <p class="status">Version 0.8 · Australia · Last updated 25 December 2026</p>
 
   <div class="draftbox">
     <h2>This is a draft, and we would rather say so</h2>
     <p>This version describes how Shieldora works now, including our filtering resolver and the block alerts it makes possible. It has not yet been reviewed by a lawyer. That review is under way, and the reviewed version will replace this page.</p>
-    <p><strong>What changed in version 0.7:</strong> a parent can now choose to get a notification when a site on their own block list is blocked (3.3), and we describe the weekly summary we send to parents (6). Neither collects any new information about a child.</p>
+    <p><strong>What changed in version 0.8:</strong> we record whether notifications are allowed on the parent's phone, so we can email a parent whose alerts aren't reaching them (3.1 and 6). We also list what a parent's phone sends us so notifications can reach it, send fewer alert emails, and keep alert history for 90 days instead of 365 (7). None of this collects any new information about a child.</p>
     <p>Shieldora is in early access, by invitation. The sections on children's data and consent are the ones most likely to change after review. If they change in a way that matters, we will email account holders before it takes effect.</p>
   </div>
 
   <article>
 <h2>Version and scope</h2>
-<table><tr><td><strong>Policy version</strong></td><td><code>v0.7-draft</code></td></tr><tr><td><strong>Applies to</strong></td><td>Users in <strong>Australia</strong></td></tr><tr><td><strong>Not yet covered</strong></td><td>United States (COPPA), EU/UK (GDPR), all other markets</td></tr></table>
+<table><tr><td><strong>Policy version</strong></td><td><code>v0.8-draft</code></td></tr><tr><td><strong>Applies to</strong></td><td>Users in <strong>Australia</strong></td></tr><tr><td><strong>Not yet covered</strong></td><td>United States (COPPA), EU/UK (GDPR), all other markets</td></tr></table>
 <hr>
 <h2>1. Who we are</h2>
 <p>Shieldora is an iOS content-protection app for families. It is operated by:</p>
@@ -132,6 +132,10 @@ work against that. So:</p>
 <tr>
 <td>Three confirmations you tick at sign-up: that you are 18 or over with parental responsibility for each child, that each phone you set up as a child's phone is used by that child, and that you use the parent side on your own device. We keep which wording you were shown and when you ticked it.</td>
 <td>A record that the person who agreed is the child's parent or guardian</td>
+</tr>
+<tr>
+<td>The notification address Apple gives your phone, its model, iOS and app version, and whether notifications are allowed for Shieldora</td>
+<td>Sending you alerts, and emailing you if notifications are off</td>
 </tr>
 <tr>
 <td>Account timestamps (created, last signed in)</td>
@@ -462,6 +466,14 @@ protection changes with two-factor; apply and update filtering on a child's
 device; detect that protection has stopped and alert the parent; send those
 alerts by push notification and email; manage the subscription; provide support;
 keep the service secure and investigate abuse; and meet our legal obligations.</p>
+<p><strong>Which alerts are emailed.</strong> We email you, as well as sending a
+notification, when protection or filtering is off or may be off, when a child's
+device stops checking in, or when a payment problem could stop protection. Other
+alerts, such as a blocked site, come as a notification and in the app only.</p>
+<p><strong>If notifications are off.</strong> If notifications can't reach any phone you
+use Shieldora on, we email you about it after about a day and once more after
+about a week, then stop. We start again only if notifications come back on and go
+off again.</p>
 <p><strong>Weekly summary.</strong> Once a week, on Sunday evening Perth time, we
 send each parent a short push notification and an email. It says how many sites
 were blocked on each child's device that week and lists any alerts that needed
@@ -512,15 +524,19 @@ global constant:</p>
 </tr>
 <tr>
 <td>Alert history (which alerts fired, and that they were sent)</td>
-<td><strong>365 days</strong></td>
+<td><strong>90 days</strong></td>
 </tr>
 <tr>
 <td>When, and whether, each weekly summary was sent (not what it said)</td>
 <td><strong>90 days</strong></td>
 </tr>
 <tr>
+<td>Your phone's notification address and whether notifications are allowed</td>
+<td>Updated when you open the app; deleted with your account</td>
+</tr>
+<tr>
 <td>Delivery checks ("check alerts reach you")</td>
-<td><strong>365 days</strong></td>
+<td><strong>90 days</strong>; your latest answer is kept while the account is open, so we don't ask again</td>
 </tr>
 <tr>
 <td>Social app schedules</td>
