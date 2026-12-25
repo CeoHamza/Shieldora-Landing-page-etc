@@ -12,6 +12,7 @@ This repo is published as-is through GitHub Pages, so anything committed here ca
 - `email-confirmed.html` – where the sign-up confirmation link lands
 - `limits/`, `screentime/` – explainer pages
 - `screens/`, `logos/` – images used by the pages
+- `fonts/` – the fonts, served from this site. Don't load fonts, scripts or images from another company's servers: the privacy policy says we don't
 - `_design/` – scripts that build the brand images (not published, Jekyll skips folders starting with `_`)
 
 The waitlist and problem report forms post to the Shieldora server, which only accepts them from shieldora.app.

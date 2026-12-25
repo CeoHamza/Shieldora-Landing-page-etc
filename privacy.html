@@ -7,9 +7,7 @@
 <title>Privacy Policy | Shieldora</title>
 <meta name="description" content="How Shieldora handles personal information. Draft v0.1, pending legal review.">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/fonts/fonts.css">
 <style>
 :root{--slate:#E8EAED;--panel:#FFFFFF;--ink:#16191D;--mid:#5B6570;--line:#CDD3D9;--green:#2F7A47;--soft:#F3F5F7;--warn:#8A5B12;--warnbg:#FBF3E3}
 *{box-sizing:border-box}
@@ -56,18 +54,18 @@ footer a{color:var(--mid)}
   </nav>
 
   <h1>Privacy Policy</h1>
-  <p class="status">Version 0.8 · Australia · Last updated 25 December 2026</p>
+  <p class="status">Version 0.9 · Australia · Last updated 25 December 2026</p>
 
   <div class="draftbox">
     <h2>This is a draft, and we would rather say so</h2>
     <p>This version describes how Shieldora works now, including our filtering resolver and the block alerts it makes possible. It has not yet been reviewed by a lawyer. That review is under way, and the reviewed version will replace this page.</p>
-    <p><strong>What changed in version 0.8:</strong> we record whether notifications are allowed on the parent's phone, so we can email a parent whose alerts aren't reaching them (3.1 and 6). We also list what a parent's phone sends us so notifications can reach it, send fewer alert emails, and keep alert history for 90 days instead of 365 (7). None of this collects any new information about a child.</p>
+    <p><strong>What changed in version 0.9:</strong> we explain what happens with IP addresses (new section 3.7), including that GitHub, which hosts this website, logs its visitors' IP addresses. Our website no longer loads fonts from Google. We don't collect anything new.</p>
     <p>Shieldora is in early access, by invitation. The sections on children's data and consent are the ones most likely to change after review. If they change in a way that matters, we will email account holders before it takes effect.</p>
   </div>
 
   <article>
 <h2>Version and scope</h2>
-<table><tr><td><strong>Policy version</strong></td><td><code>v0.8-draft</code></td></tr><tr><td><strong>Applies to</strong></td><td>Users in <strong>Australia</strong></td></tr><tr><td><strong>Not yet covered</strong></td><td>United States (COPPA), EU/UK (GDPR), all other markets</td></tr></table>
+<table><tr><td><strong>Policy version</strong></td><td><code>v0.9-draft</code></td></tr><tr><td><strong>Applies to</strong></td><td>Users in <strong>Australia</strong></td></tr><tr><td><strong>Not yet covered</strong></td><td>United States (COPPA), EU/UK (GDPR), all other markets</td></tr></table>
 <hr>
 <h2>1. Who we are</h2>
 <p>Shieldora is an iOS content-protection app for families. It is operated by:</p>
@@ -151,8 +149,8 @@ work against that. So:</p>
 <li>If you (or anyone else) send us a problem report, we
   collect your email, which phone the problem is on, optionally its iOS
   version, and what you wrote, and keep them for up to 90 days after the
-  problem is resolved. We do not collect your IP address or browser details
-  with it. The report form takes no attachments, and
+  problem is resolved. We do not store your IP address or browser details
+  with it (see 3.7). The report form takes no attachments, and
   we ask you not to paste anything from your child's browsing into it.</li>
 </ul>
 <h3>3.2 From a device (parent's or child's)</h3>
@@ -383,6 +381,29 @@ payment. We <strong>never see or store your card details</strong>. From Apple we
 store only what tells us whether protection is paid for: an Apple-issued
 transaction identifier, the product, the subscription state (active, in a
 grace period, expired or revoked), and whether it is a test or a real purchase.</p>
+<h3>3.7 IP addresses</h3>
+<p>An IP address is the number an internet connection uses. Every app and website
+receives one when a phone or browser connects to it. We do not write IP addresses to our
+logs, we do not store a child's IP address, and we never use one to work out where
+anyone is. This is where they are seen:</p>
+<ul>
+<li><strong>Our server.</strong> When someone signs up, signs in or stays signed in, resets a
+  password, links a phone or sends us a form, our server holds the IP address in memory for up to
+  about an hour, to stop repeated attempts such as password guessing. It is then
+  deleted.</li>
+<li><strong>Fly.io and Cloudflare</strong>, which run our server and our DNS relay, see the IP
+  address of the phone that connects to them. The relay does not pass a child's IP
+  address on to our resolver.</li>
+<li><strong>The link in your sign-up email.</strong> It opens a page run by Supabase, our
+  sign-in provider, before it brings you back to our website. Supabase can record the
+  IP address and browser type used to open it, with the parent's sign-in record.</li>
+<li><strong>This website.</strong> It is hosted by GitHub, which logs the IP address of every
+  visitor for security, including anyone who opens our children's privacy page. We
+  cannot see those logs or turn them off. GitHub handles them under
+  <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">its own privacy statement</a>.
+  Our website has no analytics, advertising or tracking cookies, and loads nothing
+  from other companies.</li>
+</ul>
 <hr />
 <h2>4. What we deliberately do not collect</h2>
 <p>Written to be held to.</p>
@@ -551,6 +572,10 @@ global constant:</p>
 <td><strong>Three months</strong> after the launch email is sent, or sooner if you ask</td>
 </tr>
 <tr>
+<td>IP addresses our server uses to stop repeated attempts</td>
+<td>Up to about <strong>an hour</strong>, in memory only</td>
+</tr>
+<tr>
 <td>Database backups</td>
 <td>Cleared within <strong>7 days</strong></td>
 </tr>
@@ -591,7 +616,7 @@ Shieldora:</p>
 <tr>
 <td><strong>Supabase</strong></td>
 <td>Database and parent sign-in</td>
-<td>Account and event data, and waitlist sign-ups</td>
+<td>Account and event data, and waitlist sign-ups; the IP address used to open the sign-up email link (see 3.7)</td>
 <td><strong>Sydney</strong></td>
 </tr>
 <tr>
@@ -614,6 +639,8 @@ Shieldora:</p>
 </tr>
 </tbody>
 </table>
+<p><strong>GitHub</strong> hosts this website. It is not part of the app and receives nothing from
+it, but it logs website visitors' IP addresses for its own security (see 3.7).</p>
 <p>We may also disclose information where the law requires it (for example a valid
 court order) or to protect someone's safety.</p>
 <p><strong>Things that cross the border, stated plainly rather than buried:</strong></p>
@@ -638,6 +665,9 @@ court order) or to protect someone's safety.</p>
   Cloudflare's logs and the company itself are in the United States, so this is
   treated here as a cross-border disclosure even though the address is never
   tied to a child by us.</li>
+<li><strong>GitHub</strong> is a United States company. It says it stores and processes data in
+  the United States and other countries where it operates, so a website visitor's IP
+  address may leave Australia.</li>
 </ul>
 <hr />
 <h2>9. How we protect it</h2>
