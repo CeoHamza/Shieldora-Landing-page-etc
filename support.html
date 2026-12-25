@@ -49,6 +49,8 @@ legend{font-weight:600;font-size:15px;margin-bottom:8px;padding:0}
 .note{margin:22px 0 0;padding:14px 16px;border-left:3px solid var(--green);background:var(--soft);font-size:15px;max-width:560px}
 .issue{border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:var(--panel);max-width:62ch}
 .issue b{display:block;margin-bottom:4px}
+.steps{margin:0 0 20px;padding-left:22px;max-width:62ch}
+.steps li{margin:0 0 12px}
 .person{font-size:15.5px;color:var(--mid);margin-top:28px}
 footer{padding:48px 0 60px;font-size:13px;color:var(--mid);display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;align-items:center;border-top:1px solid var(--line);margin-top:64px}
 .footlinks{display:flex;flex-wrap:wrap;gap:10px 20px}
@@ -68,6 +70,17 @@ footer a{color:var(--mid)}
     <p><a class="btn" href="mailto:contact@shieldora.app?subject=Shieldora%20problem%20report">Email contact@shieldora.app</a></p>
 
     <p class="note">Please don&rsquo;t send screenshots of your child&rsquo;s browsing. We don&rsquo;t need them and we don&rsquo;t want them.</p>
+
+    <h2 id="lost-authenticator">Lost your authenticator app?</h2>
+    <p>Shieldora asks for a code from your authenticator app when you sign in, and before any change that loosens your child&rsquo;s settings. Resetting your password doesn&rsquo;t replace it.</p>
+    <ol class="steps">
+      <li><b>If you&rsquo;re still signed in to Shieldora, don&rsquo;t sign out.</b> You&rsquo;ll keep getting alerts and can still make settings stricter. You&rsquo;ll need a code to get back in.</li>
+      <li><b>Check if your codes are still there.</b> If you changed phones, sign in to the same authenticator app with the same account, as many of them back up your codes. If you saved the setup key when you joined, you can type it into any authenticator app.</li>
+      <li><b>Ask the other parent.</b> If you added a second parent, they can still change settings with their own code.</li>
+      <li><b>Still stuck? Email us from the address on your Shieldora account.</b> We&rsquo;ll check it&rsquo;s you, because this code is what stops someone else turning the filter off. Then we&rsquo;ll remove the old authenticator, and you set up a new one the next time you sign in.</li>
+    </ol>
+    <p><a class="btn" href="mailto:contact@shieldora.app?subject=Lost%20authenticator">Email us about a lost authenticator</a></p>
+    <p class="note">We&rsquo;ll never ask for your password or a code. Please don&rsquo;t send them.</p>
 
     <h2>Known issues</h2>
     <div class="issue">
